@@ -1,0 +1,15 @@
+# from pyspark.sql import SparkSession
+# spark=SparkSession.builder.appName('Data Analytics').getOrCreate()
+# print("Spark Session Created Successfully")
+
+# df=spark.read.csv('Customer churn prediction.csv',header=True,inferSchema=True)
+# df.show()
+# df.printSchema()
+# df.select('Gender','Partner').show()
+# print(df.count())
+# df.filter(df.MonthlyCharges<2500).show()
+# df.groupBy('Gender').sum('MonthlyCharges').show()
+# df.groupBy('Gender').sum('MonthlyCharges').show()
+# df.groupBy('Gender').avg('MonthlyCharges').show()
+# df.orderBy(df.MonthlyCharges.desc()).show()
+# df.orderBy(df.MonthlyCharges.asc()).show()

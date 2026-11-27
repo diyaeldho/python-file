@@ -1,0 +1,67 @@
+# ---------- Product Data Scraping ----------
+
+# Step 1: Import Libraries 
+import requests
+import pandas as pd
+from bs4 import BeautifulSoup
+
+# Step 2: Fetch Website Content
+url='https://books.toscrape.com/'
+
+response=requests.get(url,timeout=10)
+
+# print(response.status_code)
+
+# Step 3: Parse HTML
+soup=BeautifulSoup(response.text,'html.parser')
+
+# Step 4: Inspect Product Structure 
+books=soup.find_all('article',class_='product_pod')
+
+# print(len(books))
+
+# Step 5: Extract Book Information 
+
+data=[]
+for book in books:
+    title=book.find('h3').find('a')['title']
+    price=book.find(
+        'p',class_='price_color'
+    ).text
+
+    availability=book.find(
+        'p',class_='instock availability'
+
+    ).get_text(strip=True)
+
+    data.append({
+        'Title':title,
+        'Price':price,
+        'Availability':availability
+    })
+# print(data)
+
+# Step 6: Convert into DataFrame
+
+df=pd.DataFrame(data)
+# print(df.head())
+
+# Step 7: Clean the Price Column 
+
+df["Price"]=(df["Price"].str.replace(r"[^\d.-]",'',regex=True).astype(float))
+# print(df.info())
+
+# Step 8: Perform Data Analysis
+
+# print("Total Books:",len(df))
+# print("Average Price:",df['Price'].mean())
+# print("Maximum Price:",df['Price'].max())
+# print("Minimum price:",df['Price'].min())
+# print("Most expensive Book:",)
+# print(df.loc[df['Price'].idxmax()])
+
+# Step 9: Save the Dataset
+
+# df.to_csv('book_data.csv',index=False)
+df.to_excel('book_data.xlsx',index=False)
+

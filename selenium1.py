@@ -39,5 +39,22 @@ from selenium.webdriver.common.by import By
 # driver.get('https://www.google.com/')
 # search_box=driver.find_element(By.NAME,'q')
 # search_box.send_keys('Python any where')
+# search_box.clear()
 # driver.quit()
 
+
+# from selenium.webdriver.support.ui import WebDriverWait
+# from selenium.webdriver.support import expected_conditions as EC
+
+# driver=webdriver.Chrome()
+# driver.get('https://www.w3schools.com/')
+# wait=WebDriverWait(driver,10)
+# heading=wait.until(
+#     # EC.presence_of_element_located(
+#     EC.presence_of_all_elements_located(
+#         (By.TAG_NAME,'h1')
+#     )
+# )
+# for x in heading:
+#  print(x.text)
+# driver.quit()

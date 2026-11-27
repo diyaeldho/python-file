@@ -1,4 +1,4 @@
-import numpy as np
+# import numpy as np
 
 # Numpy- Employee Performance Analysis
 
@@ -26,7 +26,7 @@ import numpy as np
 
 
 
-import pandas as pd
+# import pandas as pd
 
 # salary=pd.Series(
 #     [25000,30000,35000,40000,45000],
@@ -44,7 +44,7 @@ import pandas as pd
 
 # print("Employess Earning above 30000:",salary[salary>30000])
 
-df=pd.read_csv('employees.csv')
+# df=pd.read_csv('employees.csv')
 # print(df)
 
 # print(df.head())
@@ -63,20 +63,20 @@ df=pd.read_csv('employees.csv')
 # high_salary=df[df['Salary']>40000]
 # print("Highest Earning Employees:",high_salary)
 
-department_data = {
-    'Department': ['HR', 'IT', 'Finance'],
-    'Department_Manager': ['Priya', 'Vijay', 'Kiran'],
-    'Location': ['Kochi', 'Bangalore', 'Chennai']
-}
+# department_data = {
+#     'Department': ['HR', 'IT', 'Finance'],
+#     'Department_Manager': ['Priya', 'Vijay', 'Kiran'],
+#     'Location': ['Kochi', 'Bangalore', 'Chennai']
+# }
 
-department_df = pd.DataFrame(department_data)
-print(department_df)
+# department_df = pd.DataFrame(department_data)
+# print(department_df)
 
-final_report=pd.merge(
-    df,department_df,
-    on='Department',
-    how='inner'
-)
-print("Final Employee Report:",final_report)
+# final_report=pd.merge(
+#     df,department_df,
+#     on='Department',
+#     how='inner'
+# )
+# print("Final Employee Report:",final_report)
 
 

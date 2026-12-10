@@ -1,0 +1,73 @@
+import numpy as np
+import pandas as pd
+
+import mysql.connector
+conn=mysql.connector.connect(
+    host="localhost",
+    user="root",
+    password="Dhiyaeldho@20",
+    database="Budget_analysis"
+)
+# if conn.is_connected():
+# print("MySQL connection successful!") 
+cursor=conn.cursor()
+cursor.execute("select * from budget_analysis")
+records=cursor.fetchall()
+for row in records:
+    print(row)
+cursor.close()
+conn.close()
+
+columns = [col[0] for col in cursor.description]
+
+# Create DataFrame with column names
+df = pd.DataFrame(records, columns=columns)
+
+print(df)
+
+# Display first five records
+# df.head()
+# df.tail()
+# df.sample(5)
+
+# Check dataset information
+# df.shape
+# df.dtypes
+# df.info()
+# df.describe()
+
+# Data Visualization
+import matplotlib.pyplot as plt
+import seaborn as sns
+
+print(df.columns.tolist())
+df.columns = df.columns.str.strip().str.replace(' ', '_')
+
+# department_data=df.groupby('Department')['Actual_Amount'].sum()
+# department_data.plot(kind='bar',figsize=(10,5))
+# plt.title('Department-wise Actual Expenditure')
+# plt.xlabel('Department')
+# plt.ylabel('Actual Amount')
+# plt.xticks(rotation=45)
+# plt.show()
+
+# comparion=df.groupby('Department')[['Budget_Amount','Actual_Amount']].sum()
+# comparion.plot(kind='bar',figsize=(10,5))
+# plt.title('Budget vs actual by Department')
+# plt.xlabel('department')
+# plt.ylabel('Amount')
+# plt.xticks(rotation=45)
+# plt.show()
+
+# region_data=df.groupby('Region')['Actual_Amount'].sum()
+# region_data.plot(kind='pie',autopct='%1.1f%%',figsize=(7,7))
+# plt.title('Region-wise Actual Expenditure')
+# plt.ylabel('')
+# plt.show()
+
+payment_data=df['Payment_Method'].value_counts()
+payment_data.plot(kind='bar',figsize=(8,5))
+plt.title('Payment Method Analysis')
+plt.xlabel('Payment Method')
+plt.ylabel('Number of Transactions')
+plt.show()
